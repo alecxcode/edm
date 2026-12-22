@@ -64,7 +64,7 @@ def analyseLine(x, structName, DBType):
     varcharlen = False
     constraint = False
     if len(x) >= 3:
-        m = re.search("varchar\((\d+|max)\)", x[2], flags=re.IGNORECASE)
+        m = re.search(r"varchar\((\d+|max)\)", x[2], flags=re.IGNORECASE)
         if m:
             varcharlen = m.group(1)
         if "IDX" in x[2]:
@@ -115,7 +115,7 @@ def analyseLine(x, structName, DBType):
         if "." in fk_table:
             fk_table = fk_table.split(".")[1]
     if len(x) > 2 and (x[1] == "int" or x[1] == "int64"):
-        fkt = re.search("fktable\((.+)\)", x[2], flags=re.IGNORECASE)
+        fkt = re.search(r"fktable\((.+)\)", x[2], flags=re.IGNORECASE)
         if fkt: fk_table = fkt.group(1)
     if len(x) >= 3:
         if 'UNIQUE' in x[2]: s[1] += ' UNIQUE'
